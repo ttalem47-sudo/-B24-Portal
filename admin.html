@@ -71,6 +71,7 @@ h3.t{font-size:16px;margin:18px 0 8px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--field);margin-bottom:10px}
 .seg button{height:40px;border-radius:9px;font-weight:500;color:var(--muted)}.seg button.on{background:var(--navy);color:#fff;font-weight:700}
 .seg button.neg.on{background:var(--err)}
+#chips{position:static}#groups{padding-bottom:4px}.chip i{font-style:normal;margin-inline-start:6px}
 </style>
 <style>/* v8: نفس هوية تطبيق الطالب */
 :root{--navy:#0C1A4B;--blue:#0C1A4B;--tint:#FFF3D1;--orange:#F7B517}
@@ -91,7 +92,8 @@ h3.t{font-size:16px;margin:18px 0 8px}
 
 <div id="app" class="p">
   <header class="top"><a class="ib" href="index.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a><h1>لوحة الإدارة</h1><span class="role" id="role">مدير</span></header>
-  <div class="chips" id="chips" role="tablist"></div>
+  <div class="chips" id="groups"></div>
+  <div class="chips" id="chips" role="tablist" style="padding-top:0"></div>
   <main>
   <p class="msg" id="gm"></p>
 
@@ -147,11 +149,53 @@ h3.t{font-size:16px;margin:18px 0 8px}
       <small id="us" style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.6"></small>
       <input class="in" id="ut" placeholder="العنوان"><textarea class="in" id="ub" placeholder="نص الإشعار العاجل"></textarea>
       <span class="lab">مدة الظهور</span><select class="in" id="ud"><option value="1">ساعة</option><option value="6">6 ساعات</option><option value="24" selected>يوم</option><option value="72">3 أيام</option><option value="0">حتى أوقفه</option></select>
-      <div class="acts"><button class="btn" id="up">نشر</button><button class="btn out" id="ux">إيقاف</button></div></div>
+      <div class="acts"><button class="btn" id="up">نشر</button><button class="btn out" id="ux">إيقاف</button></div></div>  </section>
+  <section class="p" id="s7">
+    <div class="card"><h3 id="stf-h">تعيين مشرف</h3>
+      <input class="in l" id="stf-n" inputmode="numeric" placeholder="الرقم الجامعي للطالب المسجّل">
+      <span class="lab">الصلاحيات</span><div class="chk" id="stf-p"></div>
+      <div class="acts"><button class="btn" id="stf-s">حفظ</button><button class="btn out" id="stf-x">إلغاء</button></div>
+      <p class="msg" id="stf-m"></p></div>
+    <div id="stf-l"></div>
+  </section>
+<section class="p" id="s8">
+    <div class="card"><h3>نافذة المتصدرين (الصفحة الرئيسية)</h3>
+      <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">تظهر أعلى الصفحة الرئيسية وترتّب الطلاب بمجموع النقاط التي جمعوها.</small>
+      <div class="h" style="margin-bottom:10px"><b>إظهار النافذة</b><button class="sw" id="bd-on" aria-label="تفعيل"></button></div>
+      <span class="lab">ماذا تعرض النافذة؟</span><select class="in" id="bd-k"><option value="top">ترتيب المتصدرين</option><option value="custom">محتوى مخصص (نص / صورة / رابط)</option></select>
+      <span class="lab">عدد المراتب</span><select class="in" id="bd-n"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select>
+      <span class="lab">العنوان</span><input class="in" id="bd-t" placeholder="أبطال النقاط">
+      <span class="lab">السطر الفرعي</span><input class="in" id="bd-s" placeholder="أعلى الطلاب جمعاً للنقاط">
+      <span class="lab">نص المحتوى المخصص</span><textarea class="in" id="bd-x" rows="3" placeholder="يظهر فقط في وضع المحتوى المخصص"></textarea>
+      <span class="lab">رابط الزر (اختياري)</span><input class="in" id="bd-l" dir="ltr" placeholder="https://..."><span class="lab">نص الزر</span><input class="in" id="bd-b" placeholder="اعرف المزيد">
+      <span class="lab">عرض الأسماء</span><select class="in" id="bd-m"><option value="full">الاسم كاملاً</option><option value="first">الاسم الأول فقط</option><option value="hidden">إخفاء الأسماء</option></select>
+      <label class="drop" style="padding:12px"><b>صور النافذة (حتى 3 صور، اختياري)</b><small>تظهر كخلفية متحركة لعنوان النافذة وتتبدل تلقائياً · <span id="bd-cnt">0 / 3</span></small><input type="file" id="bd-f" accept="image/*" multiple></label>
+      <div id="bd-p"></div>
+      <span class="lab">طريقة عرض الصورة</span><select class="in" id="bd-fit"><option value="full">الصورة كاملة كما هي (بدون قص)</option><option value="cover">ملء النافذة مع اختيار الجزء الظاهر</option></select>
+      <div id="bd-adv"><span class="lab">الموضع الأفقي: <b id="bd-fxv">50</b>%</span><input type="range" id="bd-fx" min="0" max="100" value="50" style="width:100%">
+      <span class="lab">الموضع الرأسي: <b id="bd-fyv">50</b>%</span><input type="range" id="bd-fy" min="0" max="100" value="50" style="width:100%">
+      <span class="lab">التكبير: <b id="bd-zv">100</b>%</span><input type="range" id="bd-z" min="100" max="300" step="5" value="100" style="width:100%"></div>
+      <div class="item"><div class="it"><b>تلاشي حواف الصورة</b><small>إيقافه يعرض الصورة بحواف واضحة غير ممتزجة بالشاشة</small></div><button class="sw" id="bd-fade" aria-label="تفعيل"></button></div>
+      <span class="lab">معاينة</span><div id="bd-pv" style="height:150px;border-radius:18px;overflow:hidden;position:relative;background:#F5F7FA;border:1px solid #D9E1EA;margin-bottom:10px"></div>
+      <button class="btn full" id="bd-save">حفظ</button></div>
+    <div class="card" id="hubcard"><h3>أزرار الصفحة الرئيسية ومحتواها</h3>
+      <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">هذه هي الأزرار الكبيرة في الصفحة الرئيسية (مثل «المنقذ الأكاديمي»). لإضافة محتوى لزر: اكتب اسمه واختر أيقونته، ثم اضغط «+ إضافة محتوى جديد لهذا الزر» واكتب النص وارفع الصور أو ضع رابطاً، ثم احفظ، فيظهر داخل الزر مباشرة. ولتعديل محتوى موجود اضغط «تعديل» بجانبه.</small>
+      <div id="hub-l"></div><button class="btn o full" id="hub-add" style="margin-bottom:8px">إضافة زر جديد</button><button class="btn full" id="hub-save">حفظ الأزرار</button></div>
+
+  </section>
+  <section class="p" id="s9">
     <div class="card"><h3>شوبيتو (الروبوت المساعد)</h3>
       <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">أضف أسئلة وأجوبة إضافية يعرفها الروبوت. سطر لكل سؤال بالشكل: السؤال | الجواب | كلمات مفتاحية (اختياري). والروبوت يبحث تلقائياً في الخدمات التي تضيفها.</small>
       <textarea class="in" id="bf" style="height:150px" placeholder="كيف أتواصل مع الإدارة؟ | راسلنا على الرقم ... | تواصل ادارة واتساب"></textarea>
       <button class="btn full" id="bfs">حفظ</button></div>
+    <div class="card"><h3>الدردشة الذكية (Gemini)</h3>
+      <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">تتيح للطلاب التحدث مع شخصياتهم بذكاء اصطناعي. تُخصم النقاط من رصيد الطالب عن كل رسالة. اجعل السعر 0 لتكون مجانية. تتطلب نشر دالة b24-ai ومفتاح Gemini (راجع الشرح المرفق).</small>
+      <div class="item"><div class="it"><b>تفعيل الدردشة الذكية</b></div><button class="sw" id="ai-on" aria-label="تفعيل"></button></div>
+      <span class="lab">سعر الرسالة الواحدة (نقاط)</span><input class="in l" id="ai-p" type="number" min="0" max="1000" inputmode="numeric">
+      <span class="lab">الحد الأقصى للرسائل يومياً لكل طالب</span><input class="in l" id="ai-l" type="number" min="1" max="500" inputmode="numeric">
+      <button class="btn full" id="ai-s" style="margin-top:6px">حفظ</button></div>
+  </section>
+  <section class="p" id="s10">
     <div class="card"><h3>النقاط والمكافآت</h3>
       <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">الطالب يربح 5 نقاط بدخوله كل يوم و10 إضافية كل 7 أيام متتالية، وعند 50 نقطة تُفتح السمة الفضية وعند 100 الذهبية. امنح هنا نقاطاً لمن شارك في فعالية أو استبيان، والرقم السالب يخصم.</small>
       <textarea class="in l" id="pn" placeholder="الأرقام الجامعية، رقم في كل سطر" style="height:96px"></textarea>
@@ -166,6 +210,8 @@ h3.t{font-size:16px;margin:18px 0 8px}
       <span class="lab">أقصى ما يرسله الطالب خلال 24 ساعة</span><input class="in l" id="tr-d" type="number" min="1" max="100000" inputmode="numeric">
       <button class="btn full" id="tr-s">حفظ</button>
       <h3 class="t">آخر التحويلات</h3><div id="tr-l"></div></div>
+  </section>
+  <section class="p" id="s11">
     <div class="card"><h3>متجر الشخصيات</h3>
       <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">غيّر اسم وسعر كل شخصية بالنقاط، أو أخفِها من المتجر بالزر على اليسار. السعر يُخصم من رصيد الطالب، ولا يؤثر على مستواه أو ألوانه المفتوحة. من اشترى شخصية يحتفظ بها حتى لو أخفيتها.</small>
       <div id="chs"></div>
@@ -185,36 +231,6 @@ h3.t{font-size:16px;margin:18px 0 8px}
       <input class="in l" id="gr-n" inputmode="numeric" placeholder="الرقم الجامعي للطالب"><select class="in" id="gr-c"></select>
       <div class="acts"><button class="btn" id="gr-go">منح</button><button class="btn out" id="gr-rm">سحب</button></div>
       <h3 class="t">من يملكها الآن</h3><div id="gr-l"></div></div>
-    <div class="card"><h3>الدردشة الذكية (Gemini)</h3>
-      <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">تتيح للطلاب التحدث مع شخصياتهم بذكاء اصطناعي. تُخصم النقاط من رصيد الطالب عن كل رسالة. اجعل السعر 0 لتكون مجانية. تتطلب نشر دالة b24-ai ومفتاح Gemini (راجع الشرح المرفق).</small>
-      <div class="item"><div class="it"><b>تفعيل الدردشة الذكية</b></div><button class="sw" id="ai-on" aria-label="تفعيل"></button></div>
-      <span class="lab">سعر الرسالة الواحدة (نقاط)</span><input class="in l" id="ai-p" type="number" min="0" max="1000" inputmode="numeric">
-      <span class="lab">الحد الأقصى للرسائل يومياً لكل طالب</span><input class="in l" id="ai-l" type="number" min="1" max="500" inputmode="numeric">
-      <button class="btn full" id="ai-s" style="margin-top:6px">حفظ</button></div>
-    <div class="card"><h3>نافذة المتصدرين (الصفحة الرئيسية)</h3>
-      <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">تظهر أعلى الصفحة الرئيسية وترتّب الطلاب بمجموع النقاط التي جمعوها.</small>
-      <div class="h" style="margin-bottom:10px"><b>إظهار النافذة</b><button class="sw" id="bd-on" aria-label="تفعيل"></button></div>
-      <span class="lab">ماذا تعرض النافذة؟</span><select class="in" id="bd-k"><option value="top">ترتيب المتصدرين</option><option value="custom">محتوى مخصص (نص / صورة / رابط)</option></select>
-      <span class="lab">عدد المراتب</span><select class="in" id="bd-n"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select>
-      <span class="lab">العنوان</span><input class="in" id="bd-t" placeholder="أبطال النقاط">
-      <span class="lab">السطر الفرعي</span><input class="in" id="bd-s" placeholder="أعلى الطلاب جمعاً للنقاط">
-      <span class="lab">نص المحتوى المخصص</span><textarea class="in" id="bd-x" rows="3" placeholder="يظهر فقط في وضع المحتوى المخصص"></textarea>
-      <span class="lab">رابط الزر (اختياري)</span><input class="in" id="bd-l" dir="ltr" placeholder="https://..."><span class="lab">نص الزر</span><input class="in" id="bd-b" placeholder="اعرف المزيد">
-      <span class="lab">عرض الأسماء</span><select class="in" id="bd-m"><option value="full">الاسم كاملاً</option><option value="first">الاسم الأول فقط</option><option value="hidden">إخفاء الأسماء</option></select>
-      <label class="drop" style="padding:12px"><b>صور النافذة (حتى 3 صور، اختياري)</b><small>تظهر كخلفية متحركة لعنوان النافذة وتتبدل تلقائياً · <span id="bd-cnt">0 / 3</span></small><input type="file" id="bd-f" accept="image/*" multiple></label>
-      <div id="bd-p"></div>
-      <button class="btn full" id="bd-save">حفظ</button></div>
-    <div class="card" id="hubcard"><h3>أقسام الخدمات (زر الخدمات)</h3>
-      <small style="color:#5B6B80;display:block;margin-bottom:10px;line-height:1.7">أنشئ أزراراً داخل نافذة الخدمات (مثل: الخدمات الأكاديمية)، واختر لكل زر أيقونته والخدمات التي تظهر داخله.</small>
-      <div id="hub-l"></div><button class="btn o full" id="hub-add" style="margin-bottom:8px">إضافة زر جديد</button><button class="btn full" id="hub-save">حفظ الأزرار</button></div>
-  </section>
-  <section class="p" id="s7">
-    <div class="card"><h3 id="stf-h">تعيين مشرف</h3>
-      <input class="in l" id="stf-n" inputmode="numeric" placeholder="الرقم الجامعي للطالب المسجّل">
-      <span class="lab">الصلاحيات</span><div class="chk" id="stf-p"></div>
-      <div class="acts"><button class="btn" id="stf-s">حفظ</button><button class="btn out" id="stf-x">إلغاء</button></div>
-      <p class="msg" id="stf-m"></p></div>
-    <div id="stf-l"></div>
   </section>
   </main>
   <div style="padding:8px 20px 0"><button class="btn out full" id="out">تسجيل الخروج</button></div>
@@ -243,10 +259,18 @@ function err(r){if(r&&r.error){toast('فشل: '+r.error.message,'err');return tr
 var IC={m:'<path d="M12 3 5 6v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9 12 2 2 4-4"/>',u:'<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-4A3.5 3.5 0 0 0 5 17.5V19M10.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>',h:'<path d="M8 4v16M16 4v16M4 8h16M4 16h16"/>',k:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',g:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',b:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15ZM10 21h4"/>',r:'<circle cx="12" cy="9" r="5.5"/><path d="m9 13.5-1.5 6.5 4.5-2.5 4.5 2.5-1.5-6.5"/>',ed:'<path d="M4 20h4L19 9l-4-4L4 16ZM13.5 6.5l4 4"/>',tr:'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>',w:'<path d="M12 4 3 19.5h18ZM12 10v4M12 17v.01"/>',s:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 function ico(k,st){return '<svg viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'>'+IC[k]+'</svg>'}
 var P=[],N=[],R=[],S=[],T=[],RS=[],editId=null,cur=0,B=null;
-var TABS=[['الطلاب','u','students'],['الأرقام الجامعية','h','numbers'],['طلبات كلمة السر','k','passwords'],['الخدمات','g','services'],['الإشعارات','b','notifications'],['النتائج','r','results'],['التحكم','s','control'],['المشرفون','m','staff']];
+var TABS=[['الطلاب','u','students',0,0],['الأرقام الجامعية','h','numbers',1,0],['طلبات كلمة السر','k','passwords',2,0],['المشرفون','m','staff',7,0],
+['الخدمات','g','services',3,1],['الصفحة الرئيسية','g','control',8,1],['الإشعارات','b','notifications',4,1],['النتائج','r','results',5,1],
+['شوبيتو والدردشة','s','control',9,2],['النقاط','r','control',10,2],['الشخصيات','u','control',11,2],
+['الصيانة والعاجل','s','control',6,3]];
+var GROUPS=[['الطلاب والحسابات','u'],['المحتوى','g'],['شوبيتو والنقاط','s'],['النظام','m']];
 var ROLE='',PERMS=[],SF=[];function can(k){return ROLE==='admin'||PERMS.indexOf(k)>-1}
-function showSec(){for(var k=0;k<8;k++)$('s'+k).classList.toggle('on',k===cur)}
-function tabs(){$('chips').innerHTML=TABS.map(function(t,i){return can(t[2])?'<button class="chip'+(i===cur?' on':'')+'" role="tab" data-i="'+i+'">'+ico(t[1])+t[0]+(i===2&&R.length?'<i>'+R.length+'</i>':'')+'</button>':''}).join('')}
+function showSec(){var sec=TABS[cur][3];for(var k=0;k<12;k++)$('s'+k).classList.toggle('on',k===sec)}
+function tabs(){var g=TABS[cur][4];
+  $('groups').innerHTML=GROUPS.map(function(x,gi){return TABS.some(function(t){return t[4]===gi&&can(t[2])})?'<button class="chip'+(gi===g?' on':'')+'" data-g="'+gi+'">'+ico(x[1])+x[0]+(gi===0&&R.length?'<i>'+R.length+'</i>':'')+'</button>':''}).join('');
+  $('chips').innerHTML=TABS.map(function(t,i){return t[4]===g&&can(t[2])?'<button class="chip'+(i===cur?' on':'')+'" role="tab" data-i="'+i+'">'+t[0]+(t[2]==='passwords'&&R.length?'<i>'+R.length+'</i>':'')+'</button>':''}).join('')}
+function goTab(sec){var i=TABS.findIndex(function(t){return t[3]===sec});if(i<0)return;cur=i;tabs();showSec();window.scrollTo(0,0)}
+$('groups').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var g=+b.dataset.g;cur=TABS.findIndex(function(t){return t[4]===g&&can(t[2])});tabs();showSec()};
 $('chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;cur=+b.dataset.i;tabs();showSec()};
 
 var PLAB={results:'النتائج',notifications:'الإشعارات',services:'الخدمات',numbers:'الأرقام الجامعية',passwords:'طلبات كلمة السر'};
@@ -339,7 +363,7 @@ $('simg-l').onclick=async function(e){var b=e.target.closest('button');if(!b)ret
   if(d.r!==undefined&&await ask('حذف الصورة','حذف هذه الصورة من الخدمة؟','حذف',true))sDel.push(sImgs.splice(+d.r,1)[0]);simgR()};
 $('simg').onchange=function(){$('simg-n').textContent=this.files.length?'سيتم رفع '+this.files.length+' صورة عند الحفظ':''};
 function resetF(){editId=null;$('simg').value='';$('simg-n').textContent='';sImgs=[];sDel=[];simgR();['st','sd','su','sc','so'].forEach(function(i){$(i).value=''});$('sdm').value='both';$('si').value='link';$('sk').value='link';$('sh').textContent='إضافة خدمة';sform(false)}
-$('sadd').onclick=function(){resetF();sform(true)};$('sx').onclick=resetF;
+$('sadd').onclick=function(){resetF();sform(true)};$('sx').onclick=function(){PHUB=null;resetF()};
 $('sb').onclick=async function(){var btn=this,o={title:$('st').value.trim(),description:$('sd').value.trim()||null,icon:$('si').value,kind:$('sk').value,url:$('su').value.trim()||null,content:$('sc').value.trim()||null,sort_order:parseInt($('so').value)||0,display_mode:$('sdm').value};
   if(!o.title){toast('اكتب اسم الخدمة','err');return}var cu=editId&&S.find(function(s){return s.id===editId});if(cu&&cu.kind==='builtin')o.kind='builtin';
   var id=editId||crypto.randomUUID(),paths=sImgs.slice(),fs=[].slice.call($('simg').files);
@@ -350,7 +374,9 @@ $('sb').onclick=async function(){var btn=this,o={title:$('st').value.trim(),desc
   if(r.error&&/display_mode/.test(r.error.message||'')){delete o.display_mode;r=await q(o);toast('شغّل ملف b24_v15.sql لتفعيل خيار شكل البطاقة','err')}
   btn.disabled=false;btn.textContent='حفظ';if(err(r))return;
   if(sDel.length)sb.storage.from('service-images').remove(sDel);
-  resetF();toast('تم حفظ الخدمة','ok');load()};
+  var ph=PHUB,wasNew=!editId;PHUB=null;
+  if(ph&&wasNew){var hbs=JSON.parse(JSON.stringify((ST.hub&&ST.hub.buttons)||[])),h0=hbs.find(function(x){return x.id===ph});if(h0){(h0.ids=h0.ids||[]).push(id);await setKey('hub',{buttons:hbs})}}
+  resetF();toast(ph&&wasNew?'تم حفظ المحتوى وإضافته للزر':'تم حفظ الخدمة','ok');load()};
 $('l4').onclick=async function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,x;
   if(d.dl){x=S.find(function(s){return s.id===d.dl});if(!x)return;var bi=!!(x.builtin_key||x.kind==='builtin');if(!await ask('حذف الخدمة','حذف «'+x.title+'» نهائياً مع صورها؟'+(bi?' هذه خدمة مدمجة في التطبيق، وحذفها يُخفي الميزة عن الطلاب.':'')+' إن أردت إخفاءها مؤقتاً فاستخدم زر التفعيل بدل الحذف.','حذف',true))return;
     var dq=await sb.from('services').delete().eq('id',d.dl).select('id');if(err(dq))return;if(!dq.data||!dq.data.length){toast('لم يُحذف شيء. شغّل ملف b24_v15.sql لمنح صلاحية الحذف','err');return}
@@ -523,23 +549,32 @@ var HICON={calendar:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d=
 var c=$('bd-save').parentNode;var h=c.querySelector('h3');if(h)h.textContent='نافذة عرض الصور (الصفحة الرئيسية)';var sm=c.querySelector('small');if(sm)sm.textContent='تظهر أعلى الصفحة الرئيسية وتتبدل الصور تلقائياً (حتى 3 صور).'})();
 var HUBS=[];
 function rhub(){HUBS=JSON.parse(JSON.stringify((ST.hub&&ST.hub.buttons)||[]));hubr()}
-function hubr(){$('hub-l').innerHTML=HUBS.map(function(b,i){return '<div class="item" style="display:block;padding:12px 0;border-bottom:1px solid #D9E1EA"><input class="in" data-k="title" data-i="'+i+'" value="'+esc(b.title)+'" placeholder="اسم الزر"><div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+Object.keys(HICON).map(function(k){return '<button type="button" data-ic="'+k+'" data-i="'+i+'" style="width:42px;height:42px;border-radius:12px;border:2px solid '+(b.icon===k?'#0C1A4B':'#D9E1EA')+';background:'+(b.icon===k?'#FFF3D1':'#fff')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C1A4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+HICON[k]+'</svg></button>'}).join('')+'</div><small>الخدمات داخل الزر:</small>'+S.map(function(s){return '<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" data-sv="'+esc(s.id)+'" data-i="'+i+'"'+((b.ids||[]).indexOf(s.id)>-1?' checked':'')+'>'+esc(s.title)+'</label>'}).join('')+'<button class="btn sm dng" data-del="'+i+'" style="margin-top:6px">حذف الزر</button></div>'}).join('')||'<p class="empty">لا توجد أزرار بعد</p>'}
+function hubr(){$('hub-l').innerHTML=HUBS.map(function(b,i){return '<div class="item" style="display:block;padding:12px 0;border-bottom:1px solid #D9E1EA"><input class="in" data-k="title" data-i="'+i+'" value="'+esc(b.title)+'" placeholder="اسم الزر"><div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">'+Object.keys(HICON).map(function(k){return '<button type="button" data-ic="'+k+'" data-i="'+i+'" style="width:42px;height:42px;border-radius:12px;border:2px solid '+(b.icon===k?'#0C1A4B':'#D9E1EA')+';background:'+(b.icon===k?'#FFF3D1':'#fff')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0C1A4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+HICON[k]+'</svg></button>'}).join('')+'</div><small>الخدمات داخل الزر:</small>'+S.map(function(s){return '<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" data-sv="'+esc(s.id)+'" data-i="'+i+'"'+((b.ids||[]).indexOf(s.id)>-1?' checked':'')+'>'+esc(s.title)+(s.kind==='builtin'?'':'<button type="button" class="btn sm out" data-ed="'+esc(s.id)+'" style="margin-inline-start:auto">تعديل</button>')+'</label>'}).join('')+'<button type="button" class="btn sm" data-addc="'+i+'" style="margin-top:8px">+ إضافة محتوى جديد لهذا الزر</button> <button class="btn sm dng" data-del="'+i+'" style="margin-top:6px">حذف الزر</button></div>'}).join('')||'<p class="empty">لا توجد أزرار بعد</p>'}
 $('hub-l').oninput=function(e){var i=e.target.dataset.i;if(e.target.dataset.k)HUBS[i].title=e.target.value};
 $('hub-l').onchange=function(e){var x=e.target,i=x.dataset.i;if(x.dataset.sv===undefined)return;var id=S.filter(function(s){return String(s.id)===x.dataset.sv})[0].id,a=HUBS[i].ids||(HUBS[i].ids=[]),p=a.indexOf(id);if(x.checked&&p<0)a.push(id);if(!x.checked&&p>-1)a.splice(p,1)};
-$('hub-l').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ic){HUBS[b.dataset.i].icon=b.dataset.ic;hubr()}if(b.dataset.del){HUBS.splice(+b.dataset.del,1);hubr()}};
+var PHUB=null;
+$('hub-l').onclick=async function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.addc!==undefined){var hb=HUBS[+b.dataset.addc];if(!String(hb.title).trim()){toast('اكتب اسماً للزر أولاً','err');return}
+    if(!await setKey('hub',{buttons:HUBS}))return;PHUB=hb.id;goTab(3);resetF();$('sk').value='page';$('sdm').value='both';$('sh').textContent='إضافة محتوى إلى «'+hb.title+'»';sform(true);$('st').focus();return}
+  if(b.dataset.ed){goTab(3);var eb=$('l4').querySelector('[data-e="'+b.dataset.ed+'"]');if(eb)eb.click();return}
+if(b.dataset.ic){HUBS[b.dataset.i].icon=b.dataset.ic;hubr()}if(b.dataset.del){HUBS.splice(+b.dataset.del,1);hubr()}};
 $('hub-add').onclick=function(){HUBS.push({id:'h'+Date.now(),title:HUBS.length?'':'الخدمات الأكاديمية',icon:'book',ids:[]});hubr()};
 $('hub-save').onclick=async function(){var bad=HUBS.some(function(b){return !String(b.title).trim()});if(bad){toast('اكتب اسماً لكل زر','err');return}var ok=await setKey('hub',{buttons:HUBS});if(ok)toast('تم حفظ الأزرار','ok')};
 var BDP=[],BDN=[];
-function rbd(){var b=ST.board||{};$('bd-on').classList.toggle('on',b.on!==false);$('bd-n').value=String(b.count||10);$('bd-t').value=b.title||'';$('bd-s').value=b.sub||'';$('bd-m').value=b.names||'full';$('bd-k').value=b.mode||'top';$('bd-x').value=b.text||'';$('bd-l').value=b.link||'';$('bd-b').value=b.btn||'';BDP=(Array.isArray(b.images)&&b.images.length?b.images:(b.image?[b.image]:[])).slice(0,3);BDN=[];bdp()}
+function rbd(){var b=ST.board||{};$('bd-on').classList.toggle('on',b.on!==false);$('bd-n').value=String(b.count||10);$('bd-t').value=b.title||'';$('bd-s').value=b.sub||'';$('bd-m').value=b.names||'full';$('bd-k').value=b.mode||'top';$('bd-x').value=b.text||'';$('bd-l').value=b.link||'';$('bd-b').value=b.btn||'';BDP=(Array.isArray(b.images)&&b.images.length?b.images:(b.image?[b.image]:[])).slice(0,3);BDN=[];$('bd-fit').value=b.fit||'full';$('bd-fx').value=b.fx!=null?b.fx:50;$('bd-fy').value=b.fy!=null?b.fy:50;$('bd-z').value=b.zoom||100;$('bd-fade').classList.toggle('on',!!b.fade);bdp();bdpv()}
 function bdRow(src,lab,k){return '<div class="item" style="padding:8px 0"><img src="'+esc(src)+'" alt="" style="width:96px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #D9E1EA;flex:none"><div class="it"><b>'+lab+'</b></div><button class="btn sm dng" data-bx="'+k+'">حذف</button></div>'}
-function bdp(){$('bd-p').innerHTML=BDP.map(function(p,i){return bdRow(pubU(p),'صورة '+(i+1),'p'+i)}).join('')+BDN.map(function(f,i){return bdRow(URL.createObjectURL(f),'صورة جديدة (تُرفع عند الحفظ)','n'+i)}).join('');$('bd-cnt').textContent=(BDP.length+BDN.length)+' / 3'}
+function bdp(){$('bd-p').innerHTML=BDP.map(function(p,i){return bdRow(pubU(p),'صورة '+(i+1),'p'+i)}).join('')+BDN.map(function(f,i){return bdRow(URL.createObjectURL(f),'صورة جديدة (تُرفع عند الحفظ)','n'+i)}).join('');$('bd-cnt').textContent=(BDP.length+BDN.length)+' / 3';if($('bd-pv'))bdpv()}
 $('bd-on').onclick=function(){this.classList.toggle('on')};
+function bdpv(){var u=BDP.length?pubU(BDP[0]):BDN.length?URL.createObjectURL(BDN[0]):'',full=$('bd-fit').value==='full',x=$('bd-fx').value,y=$('bd-fy').value,z=$('bd-z').value;
+  $('bd-adv').style.display=full?'none':'block';$('bd-fxv').textContent=x;$('bd-fyv').textContent=y;$('bd-zv').textContent=z;
+  $('bd-pv').innerHTML=u?'<i style="position:absolute;inset:0;background:url(\''+u+'\') '+(full?'center/contain no-repeat':x+'% '+y+'%/cover no-repeat;transform:scale('+z/100+');transform-origin:'+x+'% '+y+'%')+'"></i>':'<small style="display:grid;place-items:center;height:100%;color:#5B6B80">أضف صورة لتظهر المعاينة</small>'}
+['bd-fit','bd-fx','bd-fy','bd-z'].forEach(function(i){$(i).oninput=bdpv});$('bd-fade').onclick=function(){this.classList.toggle('on')};
 $('bd-f').onchange=function(){var fs=[].slice.call(this.files),room=3-BDP.length-BDN.length;this.value='';if(fs.length>room)toast('الحد الأقصى 3 صور','err');BDN=BDN.concat(fs.slice(0,Math.max(0,room)));bdp()};
 $('bd-p').onclick=function(e){var b=e.target.closest('[data-bx]');if(!b)return;var k=b.dataset.bx,i=+k.slice(1);if(k[0]==='p')BDP.splice(i,1);else BDN.splice(i,1);bdp()};
 $('bd-save').onclick=async function(){var btn=this,ob=ST.board||{},old=(Array.isArray(ob.images)&&ob.images.length?ob.images:(ob.image?[ob.image]:[])),imgs=BDP.slice();btn.disabled=true;
   try{for(var k=0;k<BDN.length;k++){btn.textContent='رفع الصورة '+(k+1)+' من '+BDN.length;var bl=await shrink(BDN[k]),p='board/'+Date.now()+'_'+k+'.jpg',u=await sb.storage.from('service-images').upload(p,bl,{contentType:'image/jpeg'});if(u.error)throw u.error;imgs.push(p)}}
   catch(x){btn.disabled=false;btn.textContent='حفظ';toast('فشل رفع الصورة: '+(x.message||x),'err');return}
-  var o={on:$('bd-on').classList.contains('on'),count:+$('bd-n').value,title:$('bd-t').value.trim(),sub:$('bd-s').value.trim(),names:$('bd-m').value,mode:$('bd-k').value,text:$('bd-x').value.trim(),link:$('bd-l').value.trim(),btn:$('bd-b').value.trim(),images:imgs.slice(0,3),image:imgs[0]||''};
+  var o={on:$('bd-on').classList.contains('on'),count:+$('bd-n').value,title:$('bd-t').value.trim(),sub:$('bd-s').value.trim(),names:$('bd-m').value,mode:$('bd-k').value,text:$('bd-x').value.trim(),link:$('bd-l').value.trim(),btn:$('bd-b').value.trim(),images:imgs.slice(0,3),image:imgs[0]||'',fit:$('bd-fit').value,fx:+$('bd-fx').value,fy:+$('bd-fy').value,zoom:+$('bd-z').value,fade:$('bd-fade').classList.contains('on')};
   var ok=await setKey('board',o);btn.disabled=false;btn.textContent='حفظ';if(!ok)return;
   var gone=old.filter(function(p){return imgs.indexOf(p)<0});if(gone.length)sb.storage.from('service-images').remove(gone);rbd();toast('تم حفظ إعدادات النافذة','ok')};
 
